@@ -2,9 +2,12 @@ name: Mantener activas las apps del mapa
 
 on:
   schedule:
-    # Cada 4 horas (UTC), fuera del inicio de la hora. Streamlit Community Cloud
-    # hiberna las apps tras varias horas sin visitas.
-    - cron: "17 */4 * * *"
+    # Cada hora (UTC), fuera del inicio de la hora. Streamlit Community Cloud
+    # hiberna las apps tras 12 horas sin visitas, y GitHub demora o saltea muchas
+    # corridas programadas: con cada 4 horas llegaban 2 o 3 por día y a veces
+    # pasaban más de 12 horas entre visitas. Con una por hora, aunque se pierdan
+    # varias, alguna llega a tiempo.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
