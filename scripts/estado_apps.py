@@ -6,6 +6,10 @@ Uso:
 CARPETA_RESULTADOS contiene los resultado*.json que escribe despertar_apps.py (si la app respondió).
 Sin carpeta, se toma como que todas las apps respondieron.
 
+Además escribe avisos_estado.md con los problemas a avisar (lo usa el workflow para abrir, actualizar o cerrar el
+aviso en GitHub): solo durante la campaña (1/01 al 1/10), apps sin respuesta, clima atrasado y estaciones que no
+informan hace más de ESTACION_DIAS días (la app usa datos provisorios).
+
 Estados:
   ok              app responde y datos de estación (≥ 80 % observados) al día
   estimada        app responde y datos al día, pero mayormente estimados (reanálisis o pronósticos)
@@ -30,6 +34,8 @@ SALIDA = RAIZ / "estado_apps.json"
 TOLERANCIA_DIAS = 3          # durante la campaña, los datos pueden venir hasta 3 días atrasados
 MIN_OBSERVADOS = 0.80        # proporción mínima de días observados para considerarlos "de estación"
 FIN_CAMPANIA = (10, 1)       # 1 de octubre
+ESTACION_DIAS = 7            # días sin datos de la estación antes de avisar
+AVISOS = RAIZ / "avisos_estado.md"
 HOY = datetime.now(timezone(timedelta(hours=-3))).date()
 
 
@@ -60,7 +66,7 @@ def analizar_datos(repo: str) -> dict:
     claves = {k.lower(): k for k in (filas[0].keys() if filas else [])}
     col_tipo = claves.get("tipodato") or claves.get("tipo")
     col_fuente = claves.get("fuente")
-    fechas, observados, fuentes = [], 0, {}
+    fechas, observados, fuentes, obs_fechas = [], 0, {}, []
     for f in filas:
         try:
             dia = date.fromisoformat(str(f.get("Fecha", "")).strip()[:10])
@@ -74,6 +80,8 @@ def analizar_datos(repo: str) -> dict:
         fuentes[fuente] = fuentes.get(fuente, 0) + 1
         if tipo == "observado" or fuente.upper().startswith("SIGA"):
             observados += 1
+        if tipo == "observado" or (not col_tipo and fuente.upper().startswith("SIGA")):
+            obs_fechas.append(dia)  # dato de la estación (no cuenta el provisorio que la reemplaza)
     if not fechas:
         raise ValueError("meteo_daily.csv sin fechas válidas")
     principal = max(fuentes, key=fuentes.get) if fuentes else ""
@@ -82,6 +90,7 @@ def analizar_datos(repo: str) -> dict:
         "dias": len(fechas),
         "pct_observado": round(100 * observados / len(fechas)),
         "fuente_principal": principal,
+        "ultima_estacion": max(obs_fechas).isoformat() if obs_fechas else None,
     }
 
 
@@ -90,6 +99,28 @@ def fecha_esperada() -> date:
     if HOY >= fin:
         return fin                                   # campaña cerrada: datos completos hasta el 1/10
     return HOY - timedelta(days=TOLERANCIA_DIAS)     # campaña en curso: casi al día
+
+
+def en_campania() -> bool:
+    return date(HOY.year, 1, 1) <= HOY < date(HOY.year, *FIN_CAMPANIA)
+
+
+def problemas(nombre: str, info: dict) -> list[str]:
+    """Problemas de una app a avisar al administrador (solo durante la campaña)."""
+    if not en_campania():
+        return []
+    p = []
+    if info.get("estado") == "caida":
+        p.append(f"**{nombre}**: la app no respondió en la última verificación.")
+    if info.get("estado") == "desactualizada":
+        detalle = f"último dato del {date.fromisoformat(info['ultima_fecha']):%d/%m}" if info.get("ultima_fecha") \
+            else info.get("error", "no se pudo leer meteo_daily.csv")
+        p.append(f"**{nombre}**: el clima está atrasado ({detalle}).")
+    est = info.get("ultima_estacion")
+    if est and (HOY - date.fromisoformat(est)).days > ESTACION_DIAS and HOY.timetuple().tm_yday > ESTACION_DIAS:
+        p.append(f"**{nombre}**: la estación no informa desde el {date.fromisoformat(est):%d/%m}; la app usa datos "
+                 "provisorios del modelo.")
+    return p
 
 
 def describir_fuente(fuente: str) -> str:
@@ -114,6 +145,7 @@ def main() -> None:
         "fecha_esperada": esperada.isoformat(),
         "apps": {},
     }
+    avisos: list[str] = []
     for app in apps_del_mapa():
         info: dict = {"repo": app["repo"], "app_responde": respondio.get(app["nombre"], True)}
         try:
@@ -132,8 +164,13 @@ def main() -> None:
             info["estado"] = "caida" if not info["app_responde"] else "desactualizada"
             info["error"] = f"{type(error).__name__}: {error}"[:200]
         salida["apps"][app["nombre"]] = info
+        avisos += problemas(app["nombre"], info)
         print(f"{app['nombre']}: {info['estado']} {info.get('ultima_fecha', '')} {info.get('pct_observado', '')}%")
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if avisos:
+        AVISOS.write_text("\n".join(f"- {a}" for a in avisos) + "\n", encoding="utf-8")
+    elif AVISOS.exists():
+        AVISOS.unlink()
 
 
 if __name__ == "__main__":

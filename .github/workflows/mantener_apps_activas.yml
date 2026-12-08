@@ -71,6 +71,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -80,6 +81,35 @@ jobs:
           merge-multiple: true
       - name: Calcular estado de las apps
         run: python3 scripts/estado_apps.py resultados
+      - name: Avisar problemas del clima o de las apps
+        # Durante la campaña, abre un aviso (issue) con los problemas; lo comenta si cambian y lo cierra cuando se
+        # resuelven. GitHub manda el aviso por email al dueño del repositorio.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create estado-clima --color D93F0B --description "Aviso automático del monitoreo de clima y apps" 2>/dev/null || true
+          NUM=$(gh issue list --label estado-clima --state open --json number -q '.[0].number')
+          if [ -f avisos_estado.md ]; then
+            {
+              echo "El monitoreo encontró estos problemas ($(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M')):"
+              echo
+              cat avisos_estado.md
+              echo
+              echo "Este aviso se actualiza solo y se cierra cuando todo vuelve a estar al día. Estado de cada app: estado_apps.json."
+            } > cuerpo.md
+            if [ -z "$NUM" ]; then
+              gh issue create --title "Clima o apps con problemas" --label estado-clima --assignee "${{ github.repository_owner }}" --body-file cuerpo.md
+            elif [ "$(gh issue view "$NUM" --json body -q .body | grep '^- ')" != "$(grep '^- ' avisos_estado.md)" ]; then
+              gh issue comment "$NUM" --body-file cuerpo.md
+              gh issue edit "$NUM" --body-file cuerpo.md
+            else
+              echo "Los problemas no cambiaron: el aviso #$NUM sigue abierto."
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "Todo volvió a estar al día."
+          fi
+          rm -f avisos_estado.md cuerpo.md
+
       - name: Publicar estado
         run: |
           if git diff --quiet -- estado_apps.json; then
