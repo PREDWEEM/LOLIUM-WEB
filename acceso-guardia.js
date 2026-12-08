@@ -24,9 +24,36 @@ if (configurado()) {
         + "padding:.25rem .7rem;font:inherit;cursor:pointer}.predweem-sesion span{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
       document.head.appendChild(estilo);
       (document.body ? Promise.resolve() : new Promise((r) => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(chip));
+      llevarSesionALasApps(u);
     }
   } catch (e) {
     // si Firebase no responde, no se deja la página en blanco: se manda a ingresar
     location.replace("ingreso.html?volver=" + encodeURIComponent(location.pathname));
   }
+}
+
+// Las apps de Streamlit reconocen al usuario (para «Mis lotes») con el token de la sesión, que viaja en el enlace como
+// parámetro «t» y vale una hora; la app lo quita de la dirección al abrirse. El token se renueva cada 30 minutos.
+function llevarSesionALasApps(u) {
+  let token = null;
+  const renovar = async (forzar) => { try { token = await u.getIdToken(forzar); } catch (e) { token = null; } };
+  renovar(false);
+  setInterval(() => renovar(true), 30 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) renovar(false); });
+  const conToken = (href) => {
+    try {
+      const url = new URL(href, location.href);
+      if (!token || !url.hostname.endsWith(".streamlit.app")) return href;
+      url.searchParams.set("t", token);
+      return url.toString();
+    } catch (e) { return href; }
+  };
+  const alAbrir = (ev) => {
+    const a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (a) a.href = conToken(a.href);
+  };
+  document.addEventListener("click", alAbrir, true);
+  document.addEventListener("auxclick", alAbrir, true);
+  const abrir = window.open.bind(window);
+  window.open = (url, ...resto) => abrir(url ? conToken(String(url)) : url, ...resto);
 }
