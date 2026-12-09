@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-08T10:56:38+00:00",
+  "generado": "2026-12-09T00:06:09+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
@@ -8,6 +8,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 66,
+      "ultima_estacion": "2026-07-06",
       "fuente": "estación SIGA–INTA",
       "estado": "estimada"
     },
@@ -17,6 +18,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 100,
+      "ultima_estacion": "2026-10-01",
       "fuente": "estación SIGA–INTA",
       "estado": "ok"
     },
@@ -26,6 +28,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 98,
+      "ultima_estacion": "2026-10-01",
       "fuente": "estación SIGA–INTA",
       "estado": "ok"
     },
@@ -35,6 +38,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 98,
+      "ultima_estacion": "2026-10-01",
       "fuente": "estación SIGA–INTA",
       "estado": "ok"
     },
@@ -44,6 +48,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 96,
+      "ultima_estacion": "2026-10-01",
       "fuente": "estación SIGA–INTA",
       "estado": "ok"
     },
@@ -53,6 +58,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 0,
+      "ultima_estacion": null,
       "fuente": "reanálisis ERA5",
       "estado": "estimada"
     },
@@ -62,6 +68,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 0,
+      "ultima_estacion": null,
       "fuente": "reanálisis ERA5",
       "estado": "estimada"
     },
@@ -71,6 +78,7 @@
       "ultima_fecha": "2026-10-01",
       "dias": 274,
       "pct_observado": 0,
+      "ultima_estacion": null,
       "fuente": "pronósticos MeteoBahía archivados",
       "estado": "estimada"
     }
