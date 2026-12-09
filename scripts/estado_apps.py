@@ -98,6 +98,9 @@ def fecha_esperada() -> date:
     fin = date(HOY.year, *FIN_CAMPANIA)
     if HOY >= fin:
         return fin                                   # campaña cerrada: datos completos hasta el 1/10
+    if (HOY - date(HOY.year, 1, 1)).days < TOLERANCIA_DIAS:
+        # primeros días de enero: los actualizadores todavía pueden no haber armado la campaña nueva
+        return date(HOY.year - 1, *FIN_CAMPANIA)
     return HOY - timedelta(days=TOLERANCIA_DIAS)     # campaña en curso: casi al día
 
 
