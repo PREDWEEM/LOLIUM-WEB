@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-09T11:14:10+00:00",
+  "generado": "2026-12-10T01:31:07+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
@@ -7,10 +7,10 @@
       "app_responde": true,
       "ultima_fecha": "2026-10-01",
       "dias": 274,
-      "pct_observado": 66,
-      "ultima_estacion": "2026-07-06",
+      "pct_observado": 97,
+      "ultima_estacion": "2026-10-01",
       "fuente": "estación SIGA–INTA",
-      "estado": "estimada"
+      "estado": "ok"
     },
     "Tres Arroyos": {
       "repo": "PREDWEEM/loliumTA_2026",
