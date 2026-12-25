@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T11:02:53+00:00",
+  "generado": "2026-12-25T12:05:53+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
@@ -15,8 +15,12 @@
     "Tres Arroyos": {
       "repo": "PREDWEEM/loliumTA_2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 100,
+      "ultima_estacion": "2026-10-01",
+      "fuente": "estación SIGA–INTA",
+      "estado": "ok"
     },
     "Balcarce": {
       "repo": "PREDWEEM/LOLIUM_BAL2026",
