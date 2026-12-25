@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T06:02:40+00:00",
+  "generado": "2026-12-25T07:02:57+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
@@ -15,12 +15,8 @@
     "Tres Arroyos": {
       "repo": "PREDWEEM/loliumTA_2026",
       "app_responde": true,
-      "ultima_fecha": "2026-10-01",
-      "dias": 274,
-      "pct_observado": 100,
-      "ultima_estacion": "2026-10-01",
-      "fuente": "estación SIGA–INTA",
-      "estado": "ok"
+      "estado": "desactualizada",
+      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
     },
     "Balcarce": {
       "repo": "PREDWEEM/LOLIUM_BAL2026",
@@ -65,12 +61,8 @@
     "Olavarría": {
       "repo": "PREDWEEM/LOLIUM_OLAVA2026",
       "app_responde": true,
-      "ultima_fecha": "2026-10-01",
-      "dias": 274,
-      "pct_observado": 0,
-      "ultima_estacion": null,
-      "fuente": "reanálisis ERA5",
-      "estado": "estimada"
+      "estado": "desactualizada",
+      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
     },
     "Lartigau": {
       "repo": "PREDWEEM/LOLIUM_LARTIGAU-2026",
