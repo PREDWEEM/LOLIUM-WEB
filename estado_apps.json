@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-27T16:07:36+00:00",
+  "generado": "2026-12-27T17:02:44+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
@@ -17,8 +17,12 @@
     "Balcarce": {
       "repo": "PREDWEEM/LOLIUM_BAL2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 98,
+      "ultima_estacion": "2026-10-01",
+      "fuente": "estación SIGA–INTA",
+      "estado": "ok"
     },
     "Pergamino": {
       "repo": "PREDWEEM/LOLIUM-PERGA2026",
@@ -29,18 +33,18 @@
     "San Pedro": {
       "repo": "PREDWEEM/lolium_sanpedro2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 96,
+      "ultima_estacion": "2026-10-01",
+      "fuente": "estación SIGA–INTA",
+      "estado": "ok"
     },
     "Azul": {
       "repo": "PREDWEEM/LOLIUM_AZUL2026",
       "app_responde": true,
-      "ultima_fecha": "2026-10-01",
-      "dias": 274,
-      "pct_observado": 0,
-      "ultima_estacion": null,
-      "fuente": "reanálisis ERA5",
-      "estado": "estimada"
+      "estado": "desactualizada",
+      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
     },
     "Olavarría": {
       "repo": "PREDWEEM/LOLIUM_OLAVA2026",
