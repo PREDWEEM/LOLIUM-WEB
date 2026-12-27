@@ -1,12 +1,16 @@
 {
-  "generado": "2026-12-27T20:06:57+00:00",
+  "generado": "2026-12-27T20:39:25+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
       "repo": "PREDWEEM/LOLIUM_BOR2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 97,
+      "ultima_estacion": "2026-10-01",
+      "fuente": "estación SIGA–INTA",
+      "estado": "ok"
     },
     "Tres Arroyos": {
       "repo": "PREDWEEM/loliumTA_2026",
@@ -21,8 +25,12 @@
     "Balcarce": {
       "repo": "PREDWEEM/LOLIUM_BAL2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 98,
+      "ultima_estacion": "2026-10-01",
+      "fuente": "estación SIGA–INTA",
+      "estado": "ok"
     },
     "Pergamino": {
       "repo": "PREDWEEM/LOLIUM-PERGA2026",
@@ -47,8 +55,12 @@
     "Azul": {
       "repo": "PREDWEEM/LOLIUM_AZUL2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 0,
+      "ultima_estacion": null,
+      "fuente": "reanálisis ERA5",
+      "estado": "estimada"
     },
     "Olavarría": {
       "repo": "PREDWEEM/LOLIUM_OLAVA2026",
