@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28T11:02:43+00:00",
+  "generado": "2026-12-28T12:02:47+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
@@ -45,8 +45,12 @@
     "San Pedro": {
       "repo": "PREDWEEM/lolium_sanpedro2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 96,
+      "ultima_estacion": "2026-10-01",
+      "fuente": "estación SIGA–INTA",
+      "estado": "ok"
     },
     "Azul": {
       "repo": "PREDWEEM/LOLIUM_AZUL2026",
@@ -61,8 +65,12 @@
     "Olavarría": {
       "repo": "PREDWEEM/LOLIUM_OLAVA2026",
       "app_responde": true,
-      "estado": "desactualizada",
-      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+      "ultima_fecha": "2026-10-01",
+      "dias": 274,
+      "pct_observado": 0,
+      "ultima_estacion": null,
+      "fuente": "reanálisis ERA5",
+      "estado": "estimada"
     },
     "Lartigau": {
       "repo": "PREDWEEM/LOLIUM_LARTIGAU-2026",
