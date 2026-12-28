@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28T07:02:51+00:00",
+  "generado": "2026-12-28T08:02:50+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
@@ -25,12 +25,8 @@
     "Balcarce": {
       "repo": "PREDWEEM/LOLIUM_BAL2026",
       "app_responde": true,
-      "ultima_fecha": "2026-10-01",
-      "dias": 274,
-      "pct_observado": 98,
-      "ultima_estacion": "2026-10-01",
-      "fuente": "estación SIGA–INTA",
-      "estado": "ok"
+      "estado": "desactualizada",
+      "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
     },
     "Pergamino": {
       "repo": "PREDWEEM/LOLIUM-PERGA2026",
