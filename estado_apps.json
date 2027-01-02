@@ -1,12 +1,12 @@
 {
-  "generado": "2027-01-02T02:02:48+00:00",
+  "generado": "2027-01-02T03:02:48+00:00",
   "fecha_esperada": "2026-10-01",
   "apps": {
     "Bordenave": {
       "repo": "PREDWEEM/LOLIUM_BOR2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "modelo ECMWF",
@@ -15,8 +15,8 @@
     "Tres Arroyos": {
       "repo": "PREDWEEM/loliumTA_2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "modelo ECMWF",
@@ -25,8 +25,8 @@
     "Balcarce": {
       "repo": "PREDWEEM/LOLIUM_BAL2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "modelo ECMWF",
@@ -35,8 +35,8 @@
     "Pergamino": {
       "repo": "PREDWEEM/LOLIUM-PERGA2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "modelo ECMWF",
@@ -45,8 +45,8 @@
     "San Pedro": {
       "repo": "PREDWEEM/lolium_sanpedro2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "modelo ECMWF",
@@ -55,8 +55,8 @@
     "Azul": {
       "repo": "PREDWEEM/LOLIUM_AZUL2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "modelo ECMWF",
@@ -65,8 +65,8 @@
     "Olavarría": {
       "repo": "PREDWEEM/LOLIUM_OLAVA2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "modelo ECMWF",
@@ -75,8 +75,8 @@
     "Lartigau": {
       "repo": "PREDWEEM/LOLIUM_LARTIGAU-2026",
       "app_responde": true,
-      "ultima_fecha": "2027-01-01",
-      "dias": 1,
+      "ultima_fecha": "2027-01-02",
+      "dias": 2,
       "pct_observado": 0,
       "ultima_estacion": null,
       "fuente": "pronósticos MeteoBahía archivados",
